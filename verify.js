@@ -49,6 +49,11 @@
     message.textContent = text;
     retry.hidden = state !== "error";
 
+    const checked = document.getElementById("checked");
+    checked.hidden = !record;
+    checked.textContent = record ? "Checked on " + new Date().toLocaleString("en-GB",
+      { dateStyle: "long", timeStyle: "short" }) : "";
+
     details.textContent = "";
     if (record) {
       for (const [key, label] of FIELDS) {
@@ -58,12 +63,19 @@
         const term = document.createElement("dt");
         const definition = document.createElement("dd");
         term.textContent = label;
-        definition.textContent = String(value);
+        definition.textContent = key === "issuedOn" ? longDate(value) : String(value);
+        row.className = "field-" + key;
         row.append(term, definition);
         details.append(row);
       }
     }
     details.hidden = !record;
+  }
+
+  function longDate(value) {
+    const date = new Date(value + "T00:00:00");
+    return Number.isNaN(date.getTime()) ? String(value)
+      : date.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
   }
 
   function showNotFound() {

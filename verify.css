@@ -248,3 +248,27 @@ footer {
 @media (prefers-reduced-motion: reduce) {
   .card[data-state="loading"] .badge { animation: none; }
 }
+
+.banner { display: block; width: 100%; height: auto; margin-bottom: 18px; }
+
+.card { text-align: center; padding-top: 24px; }
+.mark { display: grid; place-items: center; width: 76px; height: 76px; margin: 0 auto 12px; border-radius: 50%; background: var(--accent); color: #000; font: 700 2.6rem/1 var(--sans); }
+.mark::before { content: "\2026"; }
+.card[data-state="valid"] .mark::before { content: "\2713"; }
+.card[data-state="revoked"] .mark::before { content: "\2715"; }
+.card[data-state="notfound"] .mark::before { content: "?"; }
+.card[data-state="error"] .mark::before { content: "!"; }
+
+dl { display: grid; grid-template-columns: 1fr 1fr; column-gap: 14px; text-align: left; }
+dl > div.field-name { grid-column: 1 / -1; text-align: center; padding: 16px 0; }
+.field-name dd { font-size: 1.8rem; font-weight: 700; line-height: 1.25; }
+.field-event, .field-venue, .field-issuer, .field-id { grid-column: 1 / -1; }
+dl > div:first-child dd { font-size: 1.8rem; }
+.field-id dd { font-family: var(--mono); font-size: 0.95rem; }
+.checked { margin: 8px 0 0; color: var(--muted); font-size: 0.8rem; }
+
+.about { margin-top: 24px; border-top: 1px solid var(--edge); padding-top: 16px; color: var(--muted); font-size: 0.9rem; }
+.about h2 { font-size: 1rem; color: var(--lime); }
+.about p { margin: 0 0 8px; }
+footer p { margin: 0 0 4px; }
+.small { font-size: 0.75rem; }

@@ -9,42 +9,50 @@
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#000000">
   <title>Verify a certificate | AWS Student Builder Group at KFUEIT</title>
+  <link rel="icon" type="image/png" href="icon.png">
   <link rel="stylesheet" href="verify.css">
   <script src="verify.js" defer></script>
 </head>
 <body>
   <div class="wrap">
     <header>
-      <div class="squares" aria-hidden="true">
-        <span></span><span></span><span></span><span></span><span></span>
-      </div>
-      <p class="kicker">AWS Student Builder Group</p>
-      <h1>Verify a certificate</h1>
-      <p class="lead">Scan the QR code on a certificate, or type its code below.</p>
+      <img class="banner" src="banner.png" width="960" height="120" alt="">
+      <p class="kicker">AWS Student Builder Group &middot; KFUEIT</p>
+      <h1>Certificate Verification</h1>
+      <p class="lead">The official record of certificates issued by our group.</p>
     </header>
 
     <main>
       <noscript><p class="noscript">JavaScript is needed to verify a certificate. Please turn it on and reload.</p></noscript>
 
       <section id="result" class="card" data-state="idle" role="status" aria-live="polite" aria-atomic="true" hidden>
+        <div class="mark" aria-hidden="true"></div>
         <p id="badge" class="badge"></p>
         <h2 id="result-title"></h2>
         <p id="result-message" class="message"></p>
         <dl id="details" hidden></dl>
+        <p id="checked" class="checked" hidden></p>
       </section>
 
       <button type="button" id="retry" class="secondary" hidden>Try again</button>
 
       <form id="form" novalidate>
-        <label for="code">Certificate code</label>
+        <label for="code">Check a certificate code</label>
         <input id="code" name="code" type="text" maxlength="64" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="search" placeholder="SBG-KFU26-XXXX-XXXX-XXXX-XXXX" aria-describedby="code-hint">
         <p id="code-hint" class="hint">Spaces, dashes and letter case do not matter.</p>
         <button type="submit">Verify</button>
       </form>
     </main>
 
+    <section class="about">
+      <h2>About these certificates</h2>
+      <p>Certificates of Participation are issued by the AWS Student Builder Group at KFUEIT, a student community, to people who took part in its events. Each one carries its own QR code and ID, and can be withdrawn by the organisers.</p>
+      <p>Compare the name and event shown here with the certificate in front of you.</p>
+    </section>
+
     <footer>
       <p>AWS Student Builder Group at KFUEIT, Rahim Yar Khan</p>
+      <p class="small">Run by students. This is not an official Amazon Web Services website.</p>
     </footer>
   </div>
 </body>
