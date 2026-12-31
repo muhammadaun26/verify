@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#000000">
+  <title>Verify a certificate | AWS Student Builder Group at KFUEIT</title>
+  <link rel="stylesheet" href="verify.css">
+  <script src="verify.js" defer></script>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="squares" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span>
+      </div>
+      <p class="kicker">AWS Student Builder Group</p>
+      <h1>Verify a certificate</h1>
+      <p class="lead">Scan the QR code on a certificate, or type its code below.</p>
+    </header>
+
+    <main>
+      <noscript><p class="noscript">JavaScript is needed to verify a certificate. Please turn it on and reload.</p></noscript>
+
+      <section id="result" class="card" data-state="idle" role="status" aria-live="polite" aria-atomic="true" hidden>
+        <p id="badge" class="badge"></p>
+        <h2 id="result-title"></h2>
+        <p id="result-message" class="message"></p>
+        <dl id="details" hidden></dl>
+      </section>
+
+      <button type="button" id="retry" class="secondary" hidden>Try again</button>
+
+      <form id="form" novalidate>
+        <label for="code">Certificate code</label>
+        <input id="code" name="code" type="text" maxlength="64" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="search" placeholder="SBG-KFU26-XXXX-XXXX-XXXX-XXXX" aria-describedby="code-hint">
+        <p id="code-hint" class="hint">Spaces, dashes and letter case do not matter.</p>
+        <button type="submit">Verify</button>
+      </form>
+    </main>
+
+    <footer>
+      <p>AWS Student Builder Group at KFUEIT, Rahim Yar Khan</p>
+    </footer>
+  </div>
+</body>
+</html>

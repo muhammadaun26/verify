@@ -1,0 +1,250 @@
+:root {
+  --bg: #000000;
+  --panel: #0b0b0d;
+  --line: rgba(255, 255, 255, 0.09);
+  --edge: #34343a;
+  --text: #f4f4f5;
+  --muted: #a9a9b2;
+  --lime: #6fe752;
+  --purple: #b052ff;
+  --pink: #ff4d8a;
+  --orange: #ff6200;
+  --blue: #0877ff;
+  --red: #ff4d5e;
+  --mono: "Amazon Ember Mono", ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, "Roboto Mono", monospace;
+  --sans: "Amazon Ember", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html {
+  background: var(--bg);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  color: var(--text);
+  font-family: var(--sans);
+  line-height: 1.5;
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.wrap {
+  width: 100%;
+  max-width: 34rem;
+  margin: 0 auto;
+  padding: 24px 16px;
+}
+
+.squares {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.squares span {
+  width: 18px;
+  height: 18px;
+  background: var(--lime);
+}
+
+.squares span:nth-child(2) { background: var(--purple); }
+.squares span:nth-child(3) { background: var(--pink); }
+.squares span:nth-child(4) { background: var(--orange); }
+.squares span:nth-child(5) { background: var(--blue); }
+
+h1,
+h2,
+.kicker,
+.badge,
+label,
+dt,
+button {
+  font-family: var(--mono);
+}
+
+.kicker {
+  margin: 0 0 4px;
+  color: var(--lime);
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 0 0 8px;
+  font-size: 1.7rem;
+  line-height: 1.2;
+}
+
+.lead {
+  margin: 0 0 20px;
+  color: var(--muted);
+}
+
+.card,
+form,
+.noscript {
+  background: var(--panel);
+  border: 1px solid var(--edge);
+  padding: 18px 16px;
+}
+
+.card {
+  --accent: var(--blue);
+  margin-bottom: 16px;
+  border-color: var(--accent);
+  border-top-width: 6px;
+}
+
+.card[data-state="valid"] { --accent: var(--lime); }
+.card[data-state="revoked"] { --accent: var(--red); }
+.card[data-state="notfound"] { --accent: var(--orange); }
+.card[data-state="error"] { --accent: var(--purple); }
+
+.badge {
+  display: inline-block;
+  margin: 0 0 10px;
+  padding: 4px 10px;
+  background: var(--accent);
+  color: #000000;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.card[data-state="loading"] .badge {
+  animation: pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  50% { opacity: 0.45; }
+}
+
+h2 {
+  margin: 0 0 6px;
+  font-size: 1.2rem;
+  line-height: 1.3;
+}
+
+.message {
+  margin: 0;
+  color: var(--muted);
+}
+
+dl {
+  margin: 16px 0 0;
+}
+
+dl > div {
+  padding: 10px 0;
+  border-top: 1px solid var(--edge);
+}
+
+dt {
+  color: var(--muted);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+dd {
+  margin: 2px 0 0;
+  font-size: 1.05rem;
+  overflow-wrap: anywhere;
+}
+
+dl > div:first-child dd {
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 700;
+}
+
+input,
+button {
+  width: 100%;
+  min-height: 48px;
+  border-radius: 0;
+  font-size: 1rem;
+}
+
+input {
+  padding: 10px 12px;
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid #6b6b74;
+  font-family: var(--mono);
+  text-transform: uppercase;
+}
+
+input::placeholder {
+  color: #7d7d86;
+}
+
+input[aria-invalid="true"] {
+  border-color: var(--red);
+}
+
+.hint {
+  margin: 6px 0 14px;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+button {
+  padding: 10px 16px;
+  border: 2px solid var(--lime);
+  background: var(--lime);
+  color: #000000;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+button.secondary {
+  margin-bottom: 16px;
+  background: var(--bg);
+  border-color: var(--purple);
+  color: var(--text);
+}
+
+input:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+}
+
+footer {
+  margin-top: 24px;
+  color: var(--muted);
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+@media (min-width: 600px) {
+  .wrap { padding-top: 48px; }
+  h1 { font-size: 2.1rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card[data-state="loading"] .badge { animation: none; }
+}
